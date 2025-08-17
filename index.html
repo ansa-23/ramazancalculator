@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramazan Countdown</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+  <style>
+    body{
+      background:#031a37;        
+      color:#ffffff;
+      text-align:center;
+      font-family:Arial;
+      padding-top:70px;
+    }
+    h1{
+      font-size:2rem;
+    }
+    .item{
+      margin:10px 0;
+      font-size:1.4rem;
+      background:#123561;    
+      padding:10px;
+      border-radius:10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1> Next Ramazan Starts In</h1>
+
+<div id="months"  class="item">00 Months</div>
+<div id="days"    class="item">00 Days</div>
+<div id="hours"   class="item">00 Hours</div>
+<div id="minutes" class="item">00 Minutes</div>
+<div id="seconds" class="item">00 Seconds</div>
+
+<script>
+  const target = moment("2026-02-17 04:30:00"); 
+
+  setInterval(()=>{
+      const now    = moment();                          
+      const diff   = moment.duration(target.diff(now)); 
+
+      let M = diff.months();
+      let D = diff.days();
+      let H = diff.hours();
+      let m = diff.minutes();
+      let s = diff.seconds();
+
+      document.getElementById("months").textContent  = M+" Months";
+      document.getElementById("days").textContent    = D+" Days";
+      document.getElementById("hours").textContent   = H+" Hours";
+      document.getElementById("minutes").textContent = m+" Minutes";
+      document.getElementById("seconds").textContent = s+" Seconds";
+  },1000);
+</script>
+
+</body>
+</html>
